@@ -23,20 +23,22 @@ die() {
 
 # Require root
 [[ "$EUID" -eq 0 ]] || die "Run this script as root."
-
+if [ ! -d "$REPO_ROOT" ]; then
 mkdir -p "$REPO_ROOT"
+fi
+
 
 # Enable CodeReady on an entitled RHEL 9 system.
-if command -v subscription-manager >/dev/null 2>&1; then
+if command -v dnf >/dev/null 2>&1; then
     CODEREADY="codeready-builder-for-rhel-9-${ARCH}-rpms"
 
-    if subscription-manager repos --enable="$CODEREADY"; then
+    if dnf config-manager --enable "$CODEREADY"; then
         ok "Enabled $CODEREADY"
     else
         warn "Could not enable RHEL CodeReady; check entitlement."
     fi
 else
-    warn "subscription-manager unavailable; checking existing repositories."
+    warn "dnf unavailable; checking existing repositories."
 fi
 
 dnf clean metadata
@@ -59,7 +61,7 @@ info "Repositories selected for synchronization:"
 printf '  %s\n' "${REPOS[@]}"
 
 for REPO in "${REPOS[@]}"; do
-    DEST="${REPO_ROOT}/${REPO}"
+    DEST="${REPO_ROOT}"
 
     info "Syncing ${REPO} -> ${DEST}"
     mkdir -p "$DEST"
