@@ -1,3 +1,3 @@
 #!/bin/bash
-cd /repoData/repos
+cd /repos
 python3 -m http.server
