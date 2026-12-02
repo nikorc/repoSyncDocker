@@ -13,8 +13,8 @@ REPO_PROTOCOL="http"
 ARCH="x86_64"
 
 # Repository paths
-REPO_PATH="/repos/RHEL-${RHEL_VERSION}"
-GPG_PATH="/repos/gpg-keys"
+REPO_PATH="/repo/RHEL-${RHEL_VERSION}"
+GPG_PATH="/repo/gpg-keys"
 
 # Output file
 OUTPUT_FILE="./RHEL-${RHEL_VERSION}.repo"
