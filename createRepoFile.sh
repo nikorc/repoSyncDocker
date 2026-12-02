@@ -55,7 +55,7 @@ GPG_RPMFUSION_NONFREE="RPM-GPG-KEY-rpmfusion-nonfree-el-${RHEL_VERSION}"
 case "$RHEL_VERSION" in
     8)  GPG_REMI="RPM-GPG-KEY-remi2018" ;;
     9)  GPG_REMI="RPM-GPG-KEY-remi2021" ;;
-    10) GPG_REMI="RPM-GPG-KEY-remi2025" ;;
+    10) GPG_REMI="RPM-GPG-KEY-remi2024" ;;
     *)
         echo "ERROR: Unsupported RHEL version."
         exit 1
